@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8">
+<title>Tři měsíce s Gemini</title>
+<meta name="claude:search" content="Dárkový poukaz na tři měsíce s Gemini ve 3D. Z krabice se zvedne poukaz a rozloží se v model krajiny: skautský tábor, orientační závod, měření v terénu a dům s kuchyní. Na konci se krajina složí zpátky do poukazu a útržek jde utrhnout.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--fial:#a01590;--ink:#3b2114;--papir:#fbf5e6;--hneda:#8a4619}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#ecdcbd url(img/darek.jpg) 50% 34%/cover;color:var(--ink);font:500 18px/1.4 "Libre Bodoni",Baskerville,Georgia,serif;overflow:hidden}
+body.bez3d:not([data-k=start]){background-image:url(img/zaloha.jpg);background-position:36% 50%}
+@media(max-aspect-ratio:3/4){body{background:#ecdcbd url(img/darek-v.jpg) 50% 50%/cover}body.bez3d:not([data-k=start]){background-image:url(img/zaloha-v.jpg);background-position:50% 50%}}
+body.bez3d[data-k=poukaz][data-k]{background:#ecdcbd url(img/poukaz.webp) 50% 45%/min(94vw,125vh) auto no-repeat}
+body.ma3d{background:#ecdcbd}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;opacity:0;transition:opacity .8s}.ma3d canvas{opacity:1}canvas:active{cursor:grabbing}[data-k=start] canvas{cursor:pointer}
+#venovani{position:fixed;inset:auto 0 0;padding:14px 24px max(7vh,34px);text-align:center;pointer-events:none;transition:opacity .5s,transform .6s}
+h1{font-weight:600;font-size:clamp(35px,9.8vw,64px);line-height:1.04;letter-spacing:-.015em;margin:0 0 10px;text-wrap:balance}
+p{margin:0;text-wrap:balance;font-size:clamp(17px,4.5vw,22px)}
+body:not([data-k=start]) #venovani{opacity:0;transform:translateY(24px);visibility:hidden;transition:opacity .4s,transform .4s,visibility 0s .4s}
+button{border:0;padding:0;background:none;color:var(--fial);cursor:pointer;font:inherit}
+.kruh{position:fixed;left:0;top:0;width:64px;height:64px;transition:opacity .4s}.kruh::before,.kruh::after{content:"";position:absolute;inset:12px;border:3px solid var(--fial);border-radius:50%}.kruh::after{animation:puls 2.2s ease-out infinite}
+@keyframes puls{from{transform:scale(1);opacity:.9}to{transform:scale(2.1);opacity:0}}
+.kruh:hover::before{background:rgba(160,21,144,.14)}.kruh[hidden]{display:block;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+#trat{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;width:min(344px,calc(100vw - 24px));padding:0 4px;background:var(--papir);border:1px solid var(--hneda);border-radius:4px;box-shadow:0 3px 14px rgba(59,33,20,.22);transition:opacity .5s .4s}
+#trat button{flex:1;height:46px;position:relative}
+#trat button+button::before{content:"";position:absolute;top:50%;margin-top:-1px;right:calc(50% + 12px);width:calc(100% - 24px);height:2px;background:currentColor}
+#trat svg{display:block;margin:auto;width:26px;height:26px;overflow:visible;fill:none;stroke:currentColor;stroke-width:2.4}
+#trat .vypln{stroke-width:9;stroke-dasharray:0 100}#trat button:hover .n{fill:#f3d9ef}
+#popis{position:fixed;left:50%;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 56px);transform:translateX(-50%);width:min(344px,calc(100vw - 24px));display:flex;justify-content:flex-end;border:1px solid transparent;border-radius:4px;pointer-events:none}
+#popis.ven{background:var(--papir);border-color:var(--hneda);box-shadow:0 3px 14px rgba(59,33,20,.22);pointer-events:auto}
+#text{flex:1;padding:12px 0 13px 16px;font-size:16px;line-height:1.35}#text b{display:block;font-weight:700;font-size:18px;margin-bottom:2px}#text[hidden]{display:none}
+#info{pointer-events:auto;flex:none;width:46px;height:46px;font:700 24px/1 "Libre Bodoni",Baskerville,Georgia,serif}#popis:not(.ven) #info{background:var(--papir);border:1px solid var(--hneda);border-radius:4px;box-shadow:0 3px 14px rgba(59,33,20,.22)}
+#info::before{content:"i"}.ven #info::before{content:"×";font-size:28px}#info:hover{background:#f3d9ef}
+[data-k=start] #trat,.bez3d #trat,[data-k=start] #popis,.bez3d #popis,[data-k=start] #info,.bez3d #info{opacity:0;visibility:hidden;transition:none}
+:focus-visible{outline:3px solid #1f6fd0;outline-offset:2px}
+@media(min-width:700px){#venovani{padding-bottom:max(5vh,26px)}}
+@media(max-height:520px){h1{font-size:30px;margin-bottom:4px}#venovani{padding-bottom:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body data-k="start">
+<canvas id="c" role="img" aria-label="Krabice s dárkovým poukazem, ze kterého se rozloží model krajiny"></canvas>
+<div id="venovani"><h1>Tři měsíce s Gemini</h1><p>Martinovi, Violce, Matějovi a celé rodině</p></div>
+<div id="kruhy"></div>
+<div id="popis"><div id="text" aria-live="polite" hidden><b id="nazev"></b><span id="veta"></span></div><button id="info" aria-label="Zobrazit popis" aria-expanded="false" aria-controls="text"></button></div>
+<div id="trat" role="group" aria-label="Místa na modelu"></div>
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+<script type="module" src="app.js"></script>
+</body></html>
